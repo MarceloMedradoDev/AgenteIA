@@ -1,0 +1,29 @@
+NOTAS
+
+* RAG - Retrieval Augmented Generation(Geração Aumentada por Recuperação)
+    - Significado = É a formula de seu cliente fazer perguntas para o sistema, e ele responder com base no retreaving(recuperação) ou busca dessas informações em uma base de 
+    conhecimento que foi dada a ele.
+
+* Uma das ferramentas mais usadas para integrar os processos para criação do agente de IA no python é o LangChain.
+
+* O que o sistema precisa ter? 
+
+    - Cliente = Faz as perguntas para o sistema e o sistema retorna com as respostas.
+    - LLM = A inteligência artificial por trás que irá fazer o tratamento dessas informações e retornar com a resposta.
+    - Banco de dados vetorizado = A resposta que a LLM vai dar para o cliente vem desse banco de dados. Nossa base de conhecimento podem ser arquivos pdf, txt, vários tipos de arq.
+    Esses arquivos vão conter a  base de conhecimento que vai alimentar a sua inteligência artificial.
+
+* Mais informações sobre o banco de dados vetorizado.
+    - A base de conhecimento é dividida em chunks(pedaços).
+    - É necessário dividir a base em chunks por alguns motivos, velocidade e preço.
+    - No caso da velocidade seria porque a IA teria que ler por exemplo 100 páginas inteiras de conhecimento para dali de dentro ela escolher qual o conteúdo que ela tem que te 
+    dar como resposta e responder com base naquilo.
+    - No caso do preço é porque seriam cobrados tokens sobre essas 100 páginas de conhecimento, se a cada pergunta do cliente você manda 100 páginas de conhecimento ele vai cobrar 
+    muitos  tokens.
+    - Nosso banco de dados então vai nos permitir de acordo com a pergunta do cliente identificar qual pedaço da nossa base de conhecimento vai ser o correto para responder a pergunta
+    do cliente. 
+    - Então esses CHUNKS são como vários blocos de conhecimento, vetorizando os blocos em um processo chamado de embedding.
+    - O embedding vai pegar um bloco de texto e transformar em um vetor de números, ele consegue fazer isso tanto com a pergunta que o usuário ta fazendo, quanto com o conhecimento da base. 
+    Então ele ira comparar a lista de números da pergunta do usuário com as listas de número que estão na sua base de conhecimento.
+    - É vetorizada, pois cada chunk que vai ser transformado em números é um vetor.
+    - O processo de vetorização acontece apenas uma vez.
